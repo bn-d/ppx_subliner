@@ -126,7 +126,7 @@ module Term = struct
   }
   [@@deriving make]
 
-  let empty = make_t ()
+  let empty = make ()
 
   let map
       f
@@ -246,7 +246,7 @@ module String_conv = struct
   type 'a t = { file : 'a option; dir : 'a option; non_dir_file : 'a option }
   [@@deriving make]
 
-  let empty = make_t ()
+  let empty = make ()
 
   let map f { file; dir; non_dir_file } =
     let f = Option.map f in
@@ -288,7 +288,7 @@ module Cmd_info = struct
   }
   [@@deriving make]
 
-  let empty = make_t ()
+  let empty = make ()
 
   let map
       f
