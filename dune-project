@@ -1,4 +1,4 @@
-(lang dune 2.7)
+(lang dune 3.18)
 (name ppx_subliner)
 (version "0.3.0")
 
@@ -12,6 +12,7 @@
 
 (package
  (name ppx_subliner)
+ (maintenance_intent "(latest)")
  (synopsis "[@@deriving subliner] and [%%subliner] for Cmdliner")
  (description "[@@deriving] plugin to generate Cmdliner terms and sub-command \
  groups and ppx rewriter to generate Cmdliner evaluations.")
