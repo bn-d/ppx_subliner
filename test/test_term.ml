@@ -237,27 +237,27 @@ let test_set =
       ~exn:
         "only one of `pos`, `pos_all`, `pos_left` and `pos_right` can be \
          specified at the same time"
-      ([%type: int], Ap.make_t ~pos:e ~pos_all:f ());
+      ([%type: int], Ap.make ~pos:e ~pos_all:f ());
     test_raise "pos_names_conflict"
       ~exn:"`names` cannot be used with positional argument"
-      ([%type: int], Ap.make_t ~pos:f ~names:e ());
+      ([%type: int], Ap.make ~pos:f ~names:e ());
     test_raise "pos_opt_all_conflict"
       ~exn:"`opt_all` cannot be used with positional argument"
-      ([%type: int], Ap.make_t ~pos:e ~opt_all:f ());
+      ([%type: int], Ap.make ~pos:e ~opt_all:f ());
     test_raise "pos_all_rev_conflict" ~exn:"`rev` cannot be used with `pos_all`"
-      ([%type: int], Ap.make_t ~pos_all:f ~rev:f ());
+      ([%type: int], Ap.make ~pos_all:f ~rev:f ());
     test_raise "pos_sep_conflict"
       ~exn:"`sep` cannot be used with `pos_left`, `pos_right` and `pos_all`"
-      ([%type: (int list[@sep ','])], Ap.make_t ~pos_all:f ());
+      ([%type: (int list[@sep ','])], Ap.make ~pos_all:f ());
     test_raise "pos.invalid"
       ~exn:"`pos_left`, `pos_right` and `pos_all` must be used with list type"
-      ([%type: int], Ap.make_t ~pos_all:f ());
+      ([%type: int], Ap.make ~pos_all:f ());
     test_raise "opt_all_sep_conflict"
       ~exn:"`opt_all` and `sep` cannot be used on the same list"
-      ([%type: (int list[@sep ','])], Ap.make_t ~opt_all:f ());
+      ([%type: (int list[@sep ','])], Ap.make ~opt_all:f ());
     test_raise "opt_all.invalid" ~exn:"`opt_all` must be used with list type"
-      ([%type: int], Ap.make_t ~opt_all:f ());
+      ([%type: int], Ap.make ~opt_all:f ());
     test_raise "non_empty.invalid"
       ~exn:"`non_empty` must be used with list type"
-      ([%type: int], Ap.make_t ~non_empty:f ());
+      ([%type: int], Ap.make ~non_empty:f ());
   ]

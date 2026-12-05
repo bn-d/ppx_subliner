@@ -1,6 +1,6 @@
-(lang dune 2.7)
+(lang dune 3.18)
 (name ppx_subliner)
-(version "0.2.1")
+(version "0.3.0")
 
 (generate_opam_files true)
 
@@ -12,13 +12,14 @@
 
 (package
  (name ppx_subliner)
+ (maintenance_intent "(latest)")
  (synopsis "[@@deriving subliner] and [%%subliner] for Cmdliner")
  (description "[@@deriving] plugin to generate Cmdliner terms and sub-command \
  groups and ppx rewriter to generate Cmdliner evaluations.")
  (depends
   (ppxlib (>= 0.10.0))
   (cmdliner (>= 1.1.0))
-  (ppx_make (>= 0.3.0))
+  (ppx_make (>= 0.4.0))
   (alcotest :with-test)
   (ppx_deriving_cmdliner :with-test)
   (ppx_show :with-test)
