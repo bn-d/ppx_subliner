@@ -14,31 +14,31 @@ module Term = struct
 
   let test_set =
     [
-      test "empty" (M.make_t ()) [%expr t [@irrelevant]];
-      test "term" (M.make_t ~term:() ()) [%expr t [@term]];
-      test "deprecated" (M.make_t ~deprecated:() ()) [%expr t [@deprecated]];
-      test "deprecated_" (M.make_t ~deprecated:() ()) [%expr t [@deprecated_]];
-      test "absent" (M.make_t ~absent:() ()) [%expr t [@absent]];
-      test "docs" (M.make_t ~docs:() ()) [%expr t [@docs]];
-      test "docv" (M.make_t ~docv:() ()) [%expr t [@docv]];
-      test "doc" (M.make_t ~doc:() ()) [%expr t [@doc]];
-      test "env" (M.make_t ~env:() ()) [%expr t [@env]];
+      test "empty" (M.make ()) [%expr t [@irrelevant]];
+      test "term" (M.make ~term:() ()) [%expr t [@term]];
+      test "deprecated" (M.make ~deprecated:() ()) [%expr t [@deprecated]];
+      test "deprecated_" (M.make ~deprecated:() ()) [%expr t [@deprecated_]];
+      test "absent" (M.make ~absent:() ()) [%expr t [@absent]];
+      test "docs" (M.make ~docs:() ()) [%expr t [@docs]];
+      test "docv" (M.make ~docv:() ()) [%expr t [@docv]];
+      test "doc" (M.make ~doc:() ()) [%expr t [@doc]];
+      test "env" (M.make ~env:() ()) [%expr t [@env]];
       test "env.deprecated"
-        (M.make_t ~env_deprecated:() ())
+        (M.make ~env_deprecated:() ())
         [%expr t [@env.deprecated]];
-      test "env.docs" (M.make_t ~env_docs:() ()) [%expr t [@env.docs]];
-      test "env.doc" (M.make_t ~env_doc:() ()) [%expr t [@env.doc]];
-      test "names" (M.make_t ~names:() ()) [%expr t [@names]];
-      test "opt_all" (M.make_t ~opt_all:() ()) [%expr t [@opt_all]];
-      test "pos" (M.make_t ~pos:() ()) [%expr t [@pos]];
-      test "pos_all" (M.make_t ~pos_all:() ()) [%expr t [@pos_all]];
-      test "pos_left" (M.make_t ~pos_left:() ()) [%expr t [@pos_left]];
-      test "pos_right" (M.make_t ~pos_right:() ()) [%expr t [@pos_right]];
-      test "rev" (M.make_t ~rev:() ()) [%expr t [@rev]];
-      test "non_empty" (M.make_t ~non_empty:() ()) [%expr t [@non_empty]];
-      test "last" (M.make_t ~last:() ()) [%expr t [@last]];
-      test "last.sep" (M.make_t ~last_sep:() ()) [%expr t [@last.sep]];
-      test "default" (M.make_t ~default:() ()) [%expr t [@default]];
+      test "env.docs" (M.make ~env_docs:() ()) [%expr t [@env.docs]];
+      test "env.doc" (M.make ~env_doc:() ()) [%expr t [@env.doc]];
+      test "names" (M.make ~names:() ()) [%expr t [@names]];
+      test "opt_all" (M.make ~opt_all:() ()) [%expr t [@opt_all]];
+      test "pos" (M.make ~pos:() ()) [%expr t [@pos]];
+      test "pos_all" (M.make ~pos_all:() ()) [%expr t [@pos_all]];
+      test "pos_left" (M.make ~pos_left:() ()) [%expr t [@pos_left]];
+      test "pos_right" (M.make ~pos_right:() ()) [%expr t [@pos_right]];
+      test "rev" (M.make ~rev:() ()) [%expr t [@rev]];
+      test "non_empty" (M.make ~non_empty:() ()) [%expr t [@non_empty]];
+      test "last" (M.make ~last:() ()) [%expr t [@last]];
+      test "last.sep" (M.make ~last_sep:() ()) [%expr t [@last.sep]];
+      test "default" (M.make ~default:() ()) [%expr t [@default]];
     ]
 end
 
@@ -51,8 +51,8 @@ module Common = struct
 
   let test_set =
     [
-      test "derived" (M.make_t ~doc:() ()) [%expr t [@ocaml.doc]];
-      test "prefixed" (M.make_t ~doc:() ()) [%expr t [@subliner.doc]];
+      test "derived" (M.make ~doc:() ()) [%expr t [@ocaml.doc]];
+      test "prefixed" (M.make ~doc:() ()) [%expr t [@subliner.doc]];
       (* level priority *)
       testf "priority_0"
         (fun { doc; _ } -> doc |> Option.get |> List.length |> ( = ) 1)
@@ -87,11 +87,11 @@ module String_conv = struct
 
   let test_set =
     [
-      test "empty" (M.make_t ()) [%expr t [@irrelevant] [@ocaml.doc]];
-      test "file" (M.make_t ~file:() ()) [%expr t [@file]];
-      test "dir" (M.make_t ~dir:() ()) [%expr t [@dir]];
+      test "empty" (M.make ()) [%expr t [@irrelevant] [@ocaml.doc]];
+      test "file" (M.make ~file:() ()) [%expr t [@file]];
+      test "dir" (M.make ~dir:() ()) [%expr t [@dir]];
       test "non_dir_file"
-        (M.make_t ~non_dir_file:() ())
+        (M.make ~non_dir_file:() ())
         [%expr t [@non_dir_file]];
     ]
 end
@@ -105,18 +105,18 @@ module Cmd_info = struct
 
   let test_set =
     [
-      test "empty" (M.make_t ()) [%expr t [@irrelevant]];
-      test "deprecated" (M.make_t ~deprecated:() ()) [%expr t [@deprecated]];
-      test "deprecated_" (M.make_t ~deprecated:() ()) [%expr t [@deprecated_]];
-      test "man_xrefs" (M.make_t ~man_xrefs:() ()) [%expr t [@man_xrefs]];
-      test "man" (M.make_t ~man:() ()) [%expr t [@man]];
-      test "envs" (M.make_t ~envs:() ()) [%expr t [@envs]];
-      test "exits" (M.make_t ~exits:() ()) [%expr t [@exits]];
-      test "sdocs" (M.make_t ~sdocs:() ()) [%expr t [@sdocs]];
-      test "docs" (M.make_t ~docs:() ()) [%expr t [@docs]];
-      test "doc" (M.make_t ~doc:() ()) [%expr t [@doc]];
-      test "version" (M.make_t ~version:() ()) [%expr t [@version]];
-      test "name" (M.make_t ~name:() ()) [%expr t [@name]];
+      test "empty" (M.make ()) [%expr t [@irrelevant]];
+      test "deprecated" (M.make ~deprecated:() ()) [%expr t [@deprecated]];
+      test "deprecated_" (M.make ~deprecated:() ()) [%expr t [@deprecated_]];
+      test "man_xrefs" (M.make ~man_xrefs:() ()) [%expr t [@man_xrefs]];
+      test "man" (M.make ~man:() ()) [%expr t [@man]];
+      test "envs" (M.make ~envs:() ()) [%expr t [@envs]];
+      test "exits" (M.make ~exits:() ()) [%expr t [@exits]];
+      test "sdocs" (M.make ~sdocs:() ()) [%expr t [@sdocs]];
+      test "docs" (M.make ~docs:() ()) [%expr t [@docs]];
+      test "doc" (M.make ~doc:() ()) [%expr t [@doc]];
+      test "version" (M.make ~version:() ()) [%expr t [@version]];
+      test "name" (M.make ~name:() ()) [%expr t [@name]];
     ]
 end
 

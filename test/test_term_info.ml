@@ -20,6 +20,6 @@ let test_set =
        [%expr
          Cmdliner.Arg.info ~deprecated:() ~absent:() ~docs:() ~docv:()
            ~doc:[%e trimmed_str_expr] ~env:[%e env_expr] [ "NAME" ]])
-      (Ap.make_t ~deprecated:u ~absent:u ~docs:u ~docv:u ~doc:u ~env:u
+      (Ap.make ~deprecated:u ~absent:u ~docs:u ~docv:u ~doc:u ~env:u
          ~env_deprecated:u ~env_docs:u ~env_doc:u ());
   ]
