@@ -17,8 +17,8 @@ jobs:
         os:
           - ubuntu-latest
         ocaml-compiler:
-          - 4.14
-          - 5
+          - 4.14.2
+          - 5.3
 
     runs-on: ${{ matrix.os }}
 
@@ -41,7 +41,7 @@ jobs:
         run: opam exec -- dune runtest --verbose
 
       - name: Coverage
-        if: ${{ matrix.ocaml-compiler == '4.14' }}
+        if: ${{ matrix.ocaml-compiler == '4.14.2' }}
         env:
           COVERALLS_REPO_TOKEN: ${{ secrets.COVERALLS_REPO_TOKEN }}
           PULL_REQUEST_NUMBER: ${{ github.event.number }}
