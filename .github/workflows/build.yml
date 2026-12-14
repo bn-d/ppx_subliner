@@ -18,8 +18,9 @@ jobs:
           - ubuntu-latest
         ocaml-compiler:
           - 4.14.2
-          # ppx_deriving_cmdliner (test dep) needs ppxlib < 0.26, i.e. OCaml <= 5.0
-          - "5.0"
+          # The test suite depends on ppx_deriving_cmdliner, which needs
+          # ppxlib < 0.26 (OCaml <= 5.0), so OCaml 5 only builds the library.
+          - 5
 
     runs-on: ${{ matrix.os }}
 
@@ -33,12 +34,13 @@ jobs:
           ocaml-compiler: ${{ matrix.ocaml-compiler }}
 
       - name: Install dependencies
-        run: opam install . --deps-only --with-test
+        run: opam install . --deps-only ${{ matrix.ocaml-compiler == '4.14.2' && '--with-test' || '' }}
 
       - name: Build
-        run: opam exec -- dune build --verbose
+        run: opam exec -- dune build ${{ matrix.ocaml-compiler == '4.14.2' && '@all' || '@install' }} --verbose
 
       - name: Test
+        if: ${{ matrix.ocaml-compiler == '4.14.2' }}
         run: opam exec -- dune runtest --verbose
 
       - name: Coverage
