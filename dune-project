@@ -17,6 +17,7 @@
  (description "[@@deriving] plugin to generate Cmdliner terms and sub-command \
  groups and ppx rewriter to generate Cmdliner evaluations.")
  (depends
+  (ocaml (>= 4.08))
   (ppxlib (>= 0.10.0))
   (cmdliner (>= 1.1.0))
   (ppx_make (>= 0.4.0))
